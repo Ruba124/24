@@ -1,0 +1,718 @@
+:root {
+  --bg-primary: #0b0d12;
+  --bg-secondary: #131722;
+  --card-bg: rgba(22, 27, 38, 0.88);
+  --card-opened-bg: rgba(16, 20, 29, 0.72);
+  --card-border: rgba(245, 196, 81, 0.28);
+  --accent: #f5c451;
+  --accent-secondary: #ff9f43;
+  --accent-text: #0b0d12;
+  --text-primary: #f5f7fa;
+  --text-muted: #9aa5b8;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --pattern-opacity: 0.06;
+}
+
+/* THEME 1: GENERAL (Obsidian & Gold) */
+[data-theme="general"] {
+  --bg-primary: #0b0d12;
+  --bg-secondary: #141925;
+  --card-bg: rgba(22, 27, 38, 0.9);
+  --card-opened-bg: rgba(15, 18, 26, 0.75);
+  --card-border: rgba(245, 196, 81, 0.35);
+  --accent: #f5c451;
+  --accent-secondary: #e09f3e;
+  --accent-text: #0b0d12;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --font-display: 'Outfit', sans-serif;
+}
+
+/* THEME 2: REAL MADRID (Bernabeu Royal White, Navy & Gold) */
+[data-theme="realmadrid"] {
+  --bg-primary: #0b1630;
+  --bg-secondary: #14254c;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-opened-bg: rgba(238, 242, 250, 0.88);
+  --card-border: rgba(212, 175, 55, 0.65);
+  --accent: #d4af37;
+  --accent-secondary: #1d3b8b;
+  --accent-text: #0b1630;
+  --text-primary: #0f1b38;
+  --text-muted: #475569;
+  --font-display: 'Cinzel', serif;
+}
+[data-theme="realmadrid"] .hero-title,
+[data-theme="realmadrid"] .hero-desc,
+[data-theme="realmadrid"] .top-bar {
+  color: #ffffff;
+}
+[data-theme="realmadrid"] .hero-desc {
+  color: #cbd5e1;
+}
+
+/* THEME 3: ARSENAL (North London Crimson, White & Gold) */
+[data-theme="arsenal"] {
+  --bg-primary: #1a0609;
+  --bg-secondary: #2e0a10;
+  --card-bg: rgba(196, 18, 48, 0.9);
+  --card-opened-bg: rgba(74, 12, 22, 0.82);
+  --card-border: rgba(255, 255, 255, 0.45);
+  --accent: #ffffff;
+  --accent-secondary: #d4af37;
+  --accent-text: #9c0d24;
+  --text-primary: #ffffff;
+  --text-muted: #f8d7dc;
+  --font-display: 'Outfit', sans-serif;
+}
+
+/* THEME 4: FOOTBALL / FIFA ULTIMATE EDITION (Pitch Emerald & Electric Gold) */
+[data-theme="fifa"] {
+  --bg-primary: #071712;
+  --bg-secondary: #0e2920;
+  --card-bg: rgba(14, 38, 30, 0.92);
+  --card-opened-bg: rgba(9, 24, 19, 0.78);
+  --card-border: rgba(56, 239, 125, 0.4);
+  --accent: #38ef7d;
+  --accent-secondary: #f5c451;
+  --accent-text: #05140f;
+  --text-primary: #ecfdf5;
+  --text-muted: #86efac;
+  --font-display: 'Outfit', sans-serif;
+}
+
+/* THEME 5: ONE PIECE (Grand Line Parchment, Ocean Navy & Crimson) */
+[data-theme="onepiece"] {
+  --bg-primary: #131c2e;
+  --bg-secondary: #1e2d4a;
+  --card-bg: rgba(244, 231, 203, 0.95);
+  --card-opened-bg: rgba(224, 206, 170, 0.85);
+  --card-border: rgba(139, 46, 36, 0.55);
+  --accent: #b8332a;
+  --accent-secondary: #d99b26;
+  --accent-text: #fff8eb;
+  --text-primary: #2b1d12;
+  --text-muted: #634832;
+  --font-display: 'Cinzel', serif;
+}
+[data-theme="onepiece"] .hero-title,
+[data-theme="onepiece"] .top-bar {
+  color: #f4e7cb;
+}
+[data-theme="onepiece"] .hero-desc {
+  color: #d6c5a3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-primary) 72%);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.45s ease, color 0.35s ease;
+}
+
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: var(--pattern-opacity);
+  z-index: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Top Bar */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.75rem;
+  backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+
+.theme-icon {
+  font-size: 1.2rem;
+}
+
+.top-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent);
+}
+
+/* Passcode Gate */
+.gate-container {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(16px);
+}
+
+.gate-emblem {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 1.25rem;
+  border-radius: 20px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.gate-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.gate-subtitle {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  margin-bottom: 1.65rem;
+}
+
+.unlock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group input,
+.riddle-form input {
+  width: 100%;
+  padding: 0.9rem 2.8rem 0.9rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background: rgba(0, 0, 0, 0.14);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus,
+.riddle-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.18);
+}
+
+.eye-btn {
+  position: absolute;
+  right: 0.85rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.primary-btn {
+  padding: 0.92rem 1.4rem;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.error-msg {
+  margin-top: 0.85rem;
+  color: #ef4444;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.gate-hint {
+  margin-top: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Main Calendar View */
+.calendar-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 4rem;
+}
+
+.hero-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.85rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.hero-desc {
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.stats-bar {
+  display: inline-flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat-chip {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--card-border);
+  padding: 0.55rem 1.15rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.stat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* 24 Boxes Grid */
+.boxes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.15rem;
+}
+
+@media (min-width: 900px) {
+  .boxes-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.box-tile {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background 0.25s ease;
+  overflow: hidden;
+}
+
+.box-tile:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--accent);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.32);
+}
+
+.box-tile.opened {
+  background: var(--card-opened-bg);
+  opacity: 0.92;
+}
+
+.box-tile.featured-24 {
+  border-width: 2px;
+  border-color: var(--accent);
+}
+
+.box-top-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.box-number {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.box-status-dot {
+  font-size: 0.95rem;
+}
+
+.box-bottom-row {
+  width: 100%;
+}
+
+.box-type-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.24rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(128, 128, 128, 0.16);
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.box-teaser {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(5, 8, 14, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--accent);
+  border-radius: 26px;
+  padding: 2rem 1.85rem;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  animation: popUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: rgba(128, 128, 128, 0.14);
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.modal-box-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.modal-type-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.modal-message {
+  font-size: 1.03rem;
+  line-height: 1.68;
+  white-space: pre-line;
+  margin-bottom: 1.25rem;
+}
+
+.modal-media-slot img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  margin-bottom: 1.15rem;
+}
+
+.modal-media-slot audio {
+  width: 100%;
+  margin-bottom: 1.15rem;
+  border-radius: 12px;
+}
+
+/* Coupon / Action Box */
+.coupon-ticket {
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  padding: 1.15rem;
+  text-align: center;
+  background: rgba(128, 128, 128, 0.08);
+  margin-top: 0.5rem;
+}
+
+.coupon-ticket.claimed {
+  opacity: 0.78;
+  border-style: solid;
+}
+
+.riddle-gate {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.riddle-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.riddle-prompt {
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.riddle-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+.bg-artwork {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease-in-out;
+  pointer-events: none;
+}
+.nav-crest {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.gate-crest-img {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+.hero-crest-img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+/* Wider modal when viewing a photo box */
+.modal-card.has-photo {
+  max-width: min(860px, 94vw);
+  width: fit-content;
+}
+
+/* Show the entire picture at full natural aspect ratio without cropping */
+.modal-media-slot img {
+  width: auto;
+  max-width: 100%;
+  max-height: 75vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  margin: 0 auto 1.15rem;
+  display: block;
+}
+/* Special Milestone Styling for Box #19 (The Year We Met) */
+.box-tile.milestone-19 {
+  border: 2px solid #f5c451;
+  box-shadow: 0 0 22px rgba(245, 196, 81, 0.32), inset 0 0 18px rgba(245, 196, 81, 0.12);
+}
+
+.box-tile.milestone-19 .box-number {
+  color: #f5c451;
+}
+
+.box-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.box-club-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.24rem 0.48rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+/* Per-box theme accents on the grid */
+.box-tile.box-theme-arsenal {
+  border-color: rgba(239, 68, 68, 0.65);
+}
+.box-tile.box-theme-realmadrid {
+  border-color: rgba(212, 175, 55, 0.7);
+}
+.box-tile.box-theme-fifa {
+  border-color: rgba(56, 239, 125, 0.6);
+}
+.box-tile.box-theme-onepiece {
+  border-color: rgba(217, 155, 38, 0.65);
+}

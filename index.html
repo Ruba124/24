@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="general">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 for 24 — Birthday Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Ambience -->
+  <div class="bg-layer"></div>
+  <div class="bg-pattern"></div>
+  <div class="bg-artwork" id="bgArtwork"></div>
+<div class="bg-vignette"></div>
+  <!-- Top Navigation / Theme Switcher -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span class="theme-icon" id="themeIcon">✦</span>
+      <span class="theme-label" id="themeLabel">24th Edition</span>
+    </div>
+    <div class="brand-badge">
+  <img src="assets/themes/general-emblem.svg" alt="Theme Crest" class="nav-crest" id="navCrest" />
+  <span class="theme-label" id="themeLabel">24th Gold Edition</span>
+</div>
+
+    <div class="top-actions">
+      <button class="pill-btn" id="themeToggleBtn" title="Switch Theme">
+        <span class="btn-icon">🎨</span>
+        <span id="themeToggleText">Theme</span>
+      </button>
+      <button class="pill-btn hidden" id="lockBtn" title="Lock Vault">
+        <span class="btn-icon">🔒</span>
+        <span>Lock</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- PASSCODE GATE VIEW -->
+  <main id="gateView" class="gate-container">
+    <div class="gate-card">
+      <div class="gate-emblem" id="gateEmblem">24</div>
+      <h1 class="gate-title">Happy 24th Birthday</h1>
+      <p class="gate-subtitle" id="gateSubtitle">
+        24 locked boxes waiting inside. Enter the secret passcode to unlock your vault.
+      </p>
+
+      <form id="unlockForm" class="unlock-form" autocomplete="off">
+        <div class="input-group">
+          <input
+            type="password"
+            id="passcodeInput"
+            placeholder="Enter secret passcode..."
+            required
+            autofocus
+          />
+          <button type="button" id="togglePassVisibility" class="eye-btn" aria-label="Show password">
+            👁
+          </button>
+        </div>
+        <button type="submit" class="primary-btn" id="unlockSubmitBtn">
+          Unlock All 24 Boxes
+        </button>
+      </form>
+
+      <p id="gateError" class="error-msg hidden">
+        Incorrect passcode — try again!
+      </p>
+      <p class="gate-hint" id="gateHint"></p>
+    </div>
+  </main>
+
+  <!-- MAIN 24-BOX CALENDAR VIEW -->
+  <main id="calendarView" class="calendar-container hidden">
+    <section class="hero-header">
+      <div class="hero-crest-banner">
+  <img src="assets/themes/general-emblem.svg" alt="Theme Crest" class="hero-crest-img" id="heroCrestImg" />
+</div>
+      <div class="hero-kicker" id="heroKicker">LEVEL 24 UNLOCKED</div>
+      <h1 class="hero-title" id="heroTitle">24 Boxes for Your 24th</h1>
+      <p class="hero-desc" id="heroDesc">
+        Every box holds something different — notes, memories, audio, riddles, and vouchers. Open them in any order you like.
+      </p>
+
+      <div class="stats-bar">
+        <div class="stat-chip">
+          <span class="stat-num" id="openedCount">0</span>
+          <span class="stat-label">/ 24 Opened</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" id="redeemedCount">0</span>
+          <span class="stat-label">Vouchers Claimed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 Boxes Grid -->
+    <section class="boxes-grid" id="boxesGrid" aria-label="24 Birthday Boxes"></section>
+  </main>
+
+  <!-- BOX CONTENT MODAL -->
+  <div id="boxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">✕</button>
+
+      <div class="modal-header">
+        <span class="modal-box-num" id="modalBoxNum">BOX #01</span>
+        <span class="modal-type-tag" id="modalTypeTag">NOTE</span>
+      </div>
+
+      <!-- Riddle Gate inside Modal (only shown for unsolved riddle boxes) -->
+      <div id="riddleGate" class="riddle-gate hidden">
+        <div class="riddle-icon">🔐</div>
+        <h2 class="modal-title" id="riddleTitle">Locked Box</h2>
+        <p class="riddle-prompt" id="riddlePrompt"></p>
+        <form id="riddleForm" class="riddle-form">
+          <input type="text" id="riddleAnswerInput" placeholder="Type your answer..." required />
+          <button type="submit" class="primary-btn">Unlock Box</button>
+        </form>
+        <p id="riddleError" class="error-msg hidden">Not quite! Try another guess.</p>
+      </div>
+
+      <!-- Revealed Box Body -->
+      <div id="modalBody" class="modal-body">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div id="modalMediaSlot" class="modal-media-slot"></div>
+        <p class="modal-message" id="modalMessage"></p>
+        <div id="modalActionSlot" class="modal-action-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Scripts -->
+  <script src="themes.js"></script>
+  <script src="encrypted-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
